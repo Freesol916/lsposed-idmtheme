@@ -68,8 +68,7 @@ data class ThemeSettings(
 
 internal const val AUTHOR_GITHUB = "https://github.com/Freesol916"
 internal const val MODULE_REPO = "https://github.com/Xposed-Modules-Repo/io.github.freesol916.idmtheme"
-// TODO 待用户确认酷安主页 ID；先用站内搜索兜底
-internal const val AUTHOR_COOLAPK = "https://www.coolapk.com/search?q=%E4%B8%81%E4%B8%81%E5%85%84%E5%BC%9F&type=8"
+internal const val AUTHOR_COOLAPK = "https://www.coolapk.com/u/3408570"
 private const val RELEASE_API =
     "https://api.github.com/repos/Xposed-Modules-Repo/io.github.freesol916.idmtheme/releases/latest"
 
