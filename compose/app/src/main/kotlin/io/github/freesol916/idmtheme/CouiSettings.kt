@@ -3,6 +3,8 @@ package io.github.freesol916.idmtheme
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.background
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.CircleShape
@@ -31,6 +33,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.itos.coui.button.Button
 import com.itos.coui.button.CouiButtonStyle
@@ -55,6 +58,7 @@ import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Settings
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /** 界面读写的配置快照，两个界面（COUI / Miuix）共用。 */
@@ -89,13 +93,20 @@ fun CouiRoot(
         colorScheme = if (dark) CouiPresets.Dark else CouiPresets.Light,
     ) {
         val colors = CouiPageDefaults.themeColors()
-        var tab by remember { mutableIntStateOf(0) }
+        val pager = rememberPagerState(pageCount = { 2 })
+        val scope = androidx.compose.runtime.rememberCoroutineScope()
 
         Scaffold(
             modifier = Modifier.fillMaxSize(),
             containerColor = colors.background,
             bottomBar = {
-                BottomBar(dark = dark, selected = tab, onSelected = { tab = it })
+                BottomBar(
+                    dark = dark,
+                    selected = pager.currentPage,
+                    onSelected = { index ->
+                        scope.launch { pager.animateScrollToPage(index) }
+                    },
+                )
             },
         ) { padding ->
             Box(
@@ -104,15 +115,21 @@ fun CouiRoot(
                     .padding(padding)
                     .background(colors.background),
             ) {
-                when (tab) {
-                    0 -> SettingsPage(
-                        dark = dark,
-                        versionName = versionName,
-                        initial = initial,
-                        onSaved = onSaved,
-                    )
+                HorizontalPager(
+                    state = pager,
+                    modifier = Modifier.fillMaxSize(),
+                    beyondViewportPageCount = 1,
+                ) { page ->
+                    when (page) {
+                        0 -> SettingsPage(
+                            dark = dark,
+                            versionName = versionName,
+                            initial = initial,
+                            onSaved = onSaved,
+                        )
 
-                    else -> AboutPage(dark = dark, versionName = versionName)
+                        else -> AboutPage(dark = dark, versionName = versionName)
+                    }
                 }
             }
         }
@@ -171,7 +188,11 @@ private fun SettingsPage(
             .padding(top = 16.dp, bottom = 16.dp),
     ) {
         Column(Modifier.padding(horizontal = CouiPageDefaults.horizontalMargin)) {
-            Text(text = "1DM+ 动态配色", kind = CouiTextKind.HomeTitle, color = colors.title)
+            Text(
+                text = stringResource(R.string.module_name),
+                kind = CouiTextKind.HomeTitle,
+                color = colors.title,
+            )
             Text(
                 text = "v$versionName · 仅作用于 1DM+",
                 kind = CouiTextKind.ItemSummary,
@@ -182,13 +203,6 @@ private fun SettingsPage(
 
         Group(title = "配色", colors = colors) {
             Item(
-                summary = {
-                    Text(
-                        text = if (state.follow) "跟随壁纸的 M3 语义色" else "使用自定义强调色",
-                        kind = CouiTextKind.ItemSummary,
-                        color = colors.summary,
-                    )
-                },
                 trailing = {
                     Switch(
                         checked = state.follow,
@@ -336,17 +350,17 @@ private fun AboutPage(dark: Boolean, versionName: String) {
 
         Group(title = "作者", colors = colors) {
             Item(
-                summary = { Text(text = "GitHub", kind = CouiTextKind.ItemSummary, color = colors.summary) },
+                summary = { Text(text = AUTHOR_GITHUB, kind = CouiTextKind.ItemSummary, color = colors.summary) },
                 onClick = { open(AUTHOR_GITHUB) },
             ) {
-                Text(text = "Freesol916", kind = CouiTextKind.ItemTitle, color = colors.title)
+                Text(text = "GitHub", kind = CouiTextKind.ItemTitle, color = colors.title)
             }
             Divider()
             Item(
-                summary = { Text(text = "酷安", kind = CouiTextKind.ItemSummary, color = colors.summary) },
+                summary = { Text(text = AUTHOR_COOLAPK, kind = CouiTextKind.ItemSummary, color = colors.summary) },
                 onClick = { open(AUTHOR_COOLAPK) },
             ) {
-                Text(text = "关注作者", kind = CouiTextKind.ItemTitle, color = colors.title)
+                Text(text = "酷安 · 丁丁兄弟", kind = CouiTextKind.ItemTitle, color = colors.title)
             }
         }
 
@@ -361,7 +375,7 @@ private fun AboutPage(dark: Boolean, versionName: String) {
             Item(
                 summary = {
                     Text(
-                        text = result ?: "从 GitHub Releases 读取最新版本",
+                        text = result ?: "读取 GitHub Releases",
                         kind = CouiTextKind.ItemSummary,
                         color = colors.summary,
                     )

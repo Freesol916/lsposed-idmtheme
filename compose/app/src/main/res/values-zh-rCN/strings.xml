@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="module_name">1dm+莫奈取色</string>
+    <string name="module_desc">给 1dm+ 提供 Material You（莫奈取色）动态配色、G2 连续曲率弹窗、可调圆角半径与曲率（LibXposed API 102，仅作用 idm.internet.download.manager.plus）</string>
+</resources>

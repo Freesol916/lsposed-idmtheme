@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="module_name">idm+动态莫奈取色模块</string>
-    <string name="module_desc">为 1DM+ 提供 Material 3 Expressive 语义配色、自定义取色与 G2 连续曲率弹窗（LibXposed API 102，仅作用 idm.internet.download.manager.plus）</string>
+    <string name="module_name">Monet 1dm+</string>
+    <string name="module_desc">Material You (Monet) dynamic colors, G2 continuous-curvature dialogs, adjustable radius and curvature for 1dm+ (LibXposed API 102, scoped to idm.internet.download.manager.plus)</string>
 </resources>
