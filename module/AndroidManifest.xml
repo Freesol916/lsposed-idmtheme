@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="io.github.freesol916.idmtheme"
+    android:versionCode="1"
+    android:versionName="1.0">
+
+    <queries>
+        <package android:name="idm.internet.download.manager.plus" />
+    </queries>
+
+    <application
+        android:label="@string/module_name"
+        android:description="@string/module_desc"
+        android:allowBackup="false"
+        android:supportsRtl="true">
+
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="true"
+            android:label="@string/module_name"
+            android:theme="@android:style/Theme.DeviceDefault.DayNight">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- 目标进程通过 ContentResolver.call 读取自定义取色；exported 且不带 permission，只读 -->
+        <provider
+            android:name=".ConfigProvider"
+            android:authorities="io.github.freesol916.idmtheme.config"
+            android:exported="true"
+            android:enabled="true"
+            android:grantUriPermissions="false" />
+    </application>
+</manifest>
