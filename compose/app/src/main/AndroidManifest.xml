@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- 检查更新需要访问 GitHub Releases -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- COUI-Kit 声明 minSdk 31；设置在 API 31+ 才使用它，API 29–30 走旧界面 -->
+    <uses-sdk tools:overrideLibrary="com.itos.coui" />
+
+    <queries>
+        <package android:name="idm.internet.download.manager.plus" />
+    </queries>
+
+    <application
+        android:label="@string/module_name"
+        android:description="@string/module_desc"
+        android:allowBackup="false"
+        android:supportsRtl="true">
+
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="true"
+            android:label="@string/module_name"
+            android:theme="@android:style/Theme.Material.Light.NoActionBar">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <provider
+            android:name=".ConfigProvider"
+            android:authorities="io.github.freesol916.idmtheme.config"
+            android:exported="true"
+            android:enabled="true"
+            android:grantUriPermissions="false" />
+    </application>
+</manifest>

@@ -20,7 +20,15 @@
 ## 下载
 
 从 [Releases](https://github.com/Freesol916/lsposed-idmtheme/releases/latest) 拿最新 APK，
-或在 LSPosed 仓库里直接搜索模块名。
+或在 LSPosed 仓库里直接搜索模块名（`idm+动态莫奈取色模块`）。
+
+### 1.3.0
+
+- 设置界面整体改用 **COUI-Kit**（ColorOS 凝光视效）：分组卡片、开关、滑条、胶囊按钮，
+  底部悬浮胶囊导航（设置 / 关于），系统栏沉浸式。
+- 新增 **关于页**：作者 GitHub、酷安、模块仓库主页，以及「检查更新」（读 GitHub Releases）。
+- 移除没有实际作用的 AMOLED 开关。
+- 需要 Android 12+ 才能使用新界面；Android 10/11 仍走旧界面。
 
 ## 产物
 
