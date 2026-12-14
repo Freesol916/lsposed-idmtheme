@@ -349,26 +349,17 @@ private fun AboutPage(dark: Boolean, versionName: String) {
         }
 
         Group(title = "作者", colors = colors) {
-            Item(
-                summary = { Text(text = AUTHOR_GITHUB, kind = CouiTextKind.ItemSummary, color = colors.summary) },
-                onClick = { open(AUTHOR_GITHUB) },
-            ) {
+            Item(onClick = { open(AUTHOR_GITHUB) }) {
                 Text(text = "GitHub", kind = CouiTextKind.ItemTitle, color = colors.title)
             }
             Divider()
-            Item(
-                summary = { Text(text = AUTHOR_COOLAPK, kind = CouiTextKind.ItemSummary, color = colors.summary) },
-                onClick = { open(AUTHOR_COOLAPK) },
-            ) {
+            Item(onClick = { open(AUTHOR_COOLAPK) }) {
                 Text(text = "酷安 · 丁丁兄弟", kind = CouiTextKind.ItemTitle, color = colors.title)
             }
         }
 
         Group(title = "模块", colors = colors) {
-            Item(
-                summary = { Text(text = MODULE_REPO, kind = CouiTextKind.ItemSummary, color = colors.summary) },
-                onClick = { open(MODULE_REPO) },
-            ) {
+            Item(onClick = { open(MODULE_REPO) }) {
                 Text(text = "GitHub 仓库主页", kind = CouiTextKind.ItemTitle, color = colors.title)
             }
             Divider()
