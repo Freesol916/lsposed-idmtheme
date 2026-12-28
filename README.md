@@ -22,6 +22,10 @@
 从 [Releases](https://github.com/Freesol916/lsposed-idmtheme/releases/latest) 拿最新 APK，
 或在 LSPosed 仓库里直接搜索模块名（`idm+动态莫奈取色模块`）。
 
+### 1.3.4
+
+- 深色模式自动反色：正文改为浅色 `on_surface`、进度行改用深色 `primary_container`、Tab 未选中文字用 `on_surface_variant`，修复黑字黑底、行底色过亮、加号不显示。
+
 ### 1.3.0（模块名改为「1dm+莫奈取色」/ `Monet 1dm+`）
 
 - 设置界面整体改用 **COUI-Kit**（ColorOS 凝光视效）：分组卡片、开关、滑条、胶囊按钮，

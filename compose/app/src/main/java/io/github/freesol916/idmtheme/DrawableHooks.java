@@ -101,6 +101,10 @@ public final class DrawableHooks {
             if (d instanceof android.graphics.drawable.ShapeDrawable) {
                 android.graphics.drawable.ShapeDrawable sd = (android.graphics.drawable.ShapeDrawable) d;
                 int cur = sd.getPaint().getColor();
+                // 纯白 ShapeDrawable 多是加号/图标（FAB 前景），不能被 NEUTRAL_ROLE 白色→surface 映射成黑色
+                if (cur == 0xFFFFFFFF) {
+                    return;
+                }
                 int m = Palette.mapDrawableColor(resId, cur);
                 if (m != 0) {
                     sd.getPaint().setColor(m);

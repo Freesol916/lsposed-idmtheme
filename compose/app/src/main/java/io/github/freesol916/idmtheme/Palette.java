@@ -85,21 +85,23 @@ public final class Palette {
         ID_ROLE.put(C_DRAWER_BG_DARK, ROLE_SURFACE_LOW);
         ID_ROLE.put(C_DARK_LINK, ROLE_PRIMARY);
         ID_ROLE.put(C_TAB_INDICATOR, ROLE_PRIMARY);
-        ID_ROLE.put(C_PROGRESS_DARK, ROLE_PRIMARY);
+        ID_ROLE.put(C_PROGRESS_DARK, ROLE_PRIMARY_CONTAINER);
         ID_ROLE.put(C_PROGRESS_LIGHT, ROLE_SURFACE_HIGH);
         ID_ROLE.put(C_PROGRESS_ERROR, ROLE_ERROR);
         ID_ROLE.put(C_BUTTON_COLOR, ROLE_PRIMARY);
         ID_ROLE.put(C_BRAND_4162F1, ROLE_PRIMARY);
-        ID_ROLE.put(C_DDD, ROLE_SURFACE_LOW);
+        ID_ROLE.put(C_DDD, ROLE_ON_SURFACE);
         ID_ROLE.put(C_EFEFEF, ROLE_SURFACE_LOW);
         ID_ROLE.put(C_CARDVIEW_LIGHT, ROLE_SURFACE_HIGH);
         ID_ROLE.put(C_CARDVIEW_DARK, ROLE_SURFACE_HIGH);
         ID_ROLE.put(C_DIVIDER, ROLE_OUTLINE_VARIANT);
-        ID_ROLE.put(C_TAB_NOT_SELECTED, ROLE_ON_PRIMARY);
+        ID_ROLE.put(C_TAB_NOT_SELECTED, ROLE_ON_SURFACE_VARIANT);
         ID_ROLE.put(C_FAILURE, ROLE_ERROR);
         ID_ROLE.put(C_SUCCESS, ROLE_PRIMARY);
-        ID_ROLE.put(C_DEFAULT_NORMAL, ROLE_SURFACE);      // 列表行常态底色，不是强调色
-        ID_ROLE.put(C_DEFAULT_PRESSED, ROLE_SURFACE_HIGH); // 按下态亮一层
+        // default_normal / default_pressed 实际是 framework 文本色（textColorPrimary 系），
+        // 不是列表底色；之前误映射成 SURFACE，深色下文字变黑、看不清。
+        ID_ROLE.put(C_DEFAULT_NORMAL, ROLE_ON_SURFACE);
+        ID_ROLE.put(C_DEFAULT_PRESSED, ROLE_ON_SURFACE);
     }
 
     private Palette() {
@@ -464,11 +466,14 @@ public final class Palette {
         }
         if (s.contains("tabindicator") || s.contains("tab_indicator")
                 || s.contains("tabnotselected") || s.contains("tab_not_selected")) {
-            // Tab 条底色是主色，指示条和未选中文字都要用 on_primary
-            return ROLE_ON_PRIMARY;
+            // 未选中文字用 on_surface_variant；深色模式下 on_primary 是深色，会看不见
+            return ROLE_ON_SURFACE_VARIANT;
         }
         if (s.contains("progressview") || s.contains("progress_color")) {
-            return s.contains("error") ? ROLE_ERROR : ROLE_PRIMARY;
+            if (s.contains("error")) return ROLE_ERROR;
+            if (s.contains("dark")) return ROLE_PRIMARY_CONTAINER;
+            if (s.contains("light")) return ROLE_SURFACE_HIGH;
+            return ROLE_PRIMARY;
         }
         if (s.contains("buttoncolor") || s.contains("button_color")) {
             return ROLE_PRIMARY;
@@ -483,12 +488,9 @@ public final class Palette {
         if (s.equals("primary") || s.equals("primary_dark") || s.equals("primary_light")) {
             return ROLE_TOOLBAR;
         }
-        // 1DM 列表行的常态/按下态底色：原值是白色，深色下必须是 surface 而不是 primary
-        if (s.equals("default_normal")) {
-            return ROLE_SURFACE;
-        }
-        if (s.equals("default_pressed")) {
-            return ROLE_SURFACE_HIGH;
+        // framework 文本色（default_normal / default_pressed）按正文色映射
+        if (s.equals("default_normal") || s.equals("default_pressed")) {
+            return ROLE_ON_SURFACE;
         }
         if (s.contains("drawer_background")) {
             return ROLE_SURFACE_LOW;
@@ -589,7 +591,7 @@ public final class Palette {
         VALUE_ROLE.put(0x5E35B1, ROLE_TOOLBAR);   // 浅色主题 primary
         VALUE_ROLE.put(0x46BDDD, ROLE_PRIMARY);   // darkLink
         VALUE_ROLE.put(0xFFD54F, ROLE_PRIMARY);   // tabIndicator
-        VALUE_ROLE.put(0x689F99, ROLE_PRIMARY);   // progressview_dark
+        VALUE_ROLE.put(0x689F99, ROLE_PRIMARY_CONTAINER); // progressview_dark：深色行底色用暗容器色
         VALUE_ROLE.put(0x0073EF, ROLE_PRIMARY);   // accent_color
         VALUE_ROLE.put(0x4162F1, ROLE_PRIMARY);   // color_4162f1
         VALUE_ROLE.put(0x7986CB, ROLE_PRIMARY);   // buttonColor
@@ -652,7 +654,10 @@ public final class Palette {
             if (!isAccent) {
                 int accent = roleColor(ROLE_PRIMARY) & 0x00FFFFFF;
                 int accentToolbar = roleColor(ROLE_TOOLBAR) & 0x00FFFFFF;
-                isAccent = rgb == accent || rgb == accentToolbar;
+                int accentToken = tokenColor(ROLE_PRIMARY) & 0x00FFFFFF;
+                int accentToolbarToken = tokenColor(ROLE_TOOLBAR) & 0x00FFFFFF;
+                isAccent = rgb == accent || rgb == accentToolbar
+                        || rgb == accentToken || rgb == accentToolbarToken;
             }
             if (isAccent) {
                 int surface = roleColor(ROLE_SURFACE_LOW);
@@ -671,8 +676,11 @@ public final class Palette {
     private static int toneDownForPaint(int color) {
         int surface = roleColor(ROLE_SURFACE_LOW) & 0x00FFFFFF;
         int accent = color & 0x00FFFFFF;
-        if (accent == (roleColor(ROLE_PRIMARY) & 0x00FFFFFF)
-                || accent == (roleColor(ROLE_TOOLBAR) & 0x00FFFFFF)) {
+        int p1 = roleColor(ROLE_PRIMARY) & 0x00FFFFFF;
+        int p2 = roleColor(ROLE_TOOLBAR) & 0x00FFFFFF;
+        int p3 = tokenColor(ROLE_PRIMARY) & 0x00FFFFFF;
+        int p4 = tokenColor(ROLE_TOOLBAR) & 0x00FFFFFF;
+        if (accent == p1 || accent == p2 || accent == p3 || accent == p4) {
             int r = (int) (((surface >> 16 & 0xFF) * 0.86f) + ((accent >> 16 & 0xFF) * 0.14f));
             int g = (int) (((surface >> 8 & 0xFF) * 0.86f) + ((accent >> 8 & 0xFF) * 0.14f));
             int b = (int) (((surface & 0xFF) * 0.86f) + ((accent & 0xFF) * 0.14f));
